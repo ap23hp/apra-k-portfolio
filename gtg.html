@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GTG Perfumes — Case Study · Apra Khanna</title>
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <meta name="description" content="Case study: GTG Perfumes subscription landing page. 9 cart combinations, dynamic URL builder, Figma to code. By Apra Khanna.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -161,6 +165,7 @@
       display: inline-block; font-family: 'Courier New', monospace; font-size: 11px;
       background: var(--surface); padding: 2px 7px; border-radius: 4px;
       color: var(--dark); margin-top: 6px;
+      max-width: 100%; overflow-wrap: anywhere;
     }
 
     /* STATS BAR */
@@ -210,8 +215,13 @@
     .btn-out:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
 
     /* REVEAL */
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
-    .reveal.on { opacity: 1; transform: translateY(0); }
+    .js .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .js .reveal.on { opacity: 1; transform: translateY(0); }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+      .js .reveal { opacity: 1; transform: none; }
+    }
     .d1 { transition-delay: 0.08s; }
     .d2 { transition-delay: 0.16s; }
 
@@ -238,7 +248,7 @@
 
 <nav class="nav">
   <div class="nav-inner">
-    <a href="../index.html" class="nav-back">← Back to projects</a>
+    <a href="index.html#projects" class="nav-back">← Back to projects</a>
     <span class="nav-tag">Case Study</span>
     <a href="https://gtgp.netlify.app/" target="_blank" rel="noopener" class="nav-live">↗ Live site</a>
   </div>
@@ -249,7 +259,7 @@
   <section class="hero reveal">
     <div class="hero-eye">02 · E-commerce UI</div>
     <h1 class="hero-title">GTG <span>Perfumes.</span></h1>
-    <p class="hero-sub">A DTC fragrance brand needed a high-converting subscription page — pixel-matched from Figma, zero page builders, zero JS libraries.</p>
+    <p class="hero-sub">A practice brief: a high-converting subscription page for a fragrance brand — pixel-matched from Figma, zero page builders, zero JS libraries.</p>
     <div class="hero-pills">
       <span class="pill">HTML / CSS</span>
       <span class="pill">Vanilla JavaScript</span>
@@ -262,9 +272,9 @@
 
   <div class="meta-row reveal">
     <div class="meta-cell">
-      <div class="meta-label">Client</div>
-      <div class="meta-val">GTG Perfumes</div>
-      <div class="meta-sub">Direct-to-consumer fragrance brand</div>
+      <div class="meta-label">Project type</div>
+      <div class="meta-val">Practice brief</div>
+      <div class="meta-sub">Not a paid client project</div>
     </div>
     <div class="meta-cell">
       <div class="meta-label">Deliverable</div>
@@ -274,24 +284,21 @@
     <div class="meta-cell">
       <div class="meta-label">Hard constraint</div>
       <div class="meta-val">No Elementor. No plugins.</div>
-      <div class="meta-sub">Client's non-negotiable requirement</div>
+      <div class="meta-sub">Set by the brief</div>
     </div>
   </div>
 
   <section class="section reveal">
     <div class="sec-label">The brief</div>
-    <h2 class="sec-title">Client had the design.<br>They needed the code.</h2>
-    <p class="prose">GTG Perfumes came with a finished Figma file and one hard requirement — no Elementor, no page builders, no bloated plugin stack. They'd been burned before by themes that broke on updates and third-party plugins that slowed the site.</p>
-    <p class="prose">They needed a developer who could read a Figma file and ship clean, maintainable HTML/CSS/JS that would work with their existing WooCommerce setup without adding any dependencies.</p>
-    <div class="pull-quote">
-      <p>"We had the design ready. We just needed a developer who could build it clean — no page builders, no shortcuts, nothing that'll break in six months."</p>
-    </div>
+    <h2 class="sec-title">The design was ready.<br>The job was the code.</h2>
+    <p class="prose">This was a practice brief for a fragrance brand's subscription page. It came with a finished Figma file and one hard requirement — no Elementor, no page builders, no bloated plugin stack.</p>
+    <p class="prose">The task was to read the Figma file and ship clean, maintainable HTML/CSS/JS that would work with a WooCommerce setup without adding any dependencies.</p>
   </section>
 
   <section class="section reveal">
     <div class="sec-label">The challenge</div>
     <h2 class="sec-title">Four problems<br>to solve.</h2>
-    <p class="prose">A standard WooCommerce setup couldn't handle the subscription logic without heavy plugin customisation — and every plugin added load time and maintenance overhead the client didn't want.</p>
+    <p class="prose">A standard WooCommerce setup couldn't handle the subscription logic without heavy plugin customisation — and every plugin adds load time and maintenance overhead, which the brief ruled out.</p>
     <div class="prob-grid">
       <div class="prob-card reveal d1">
         <div class="prob-n">01</div>
@@ -411,14 +418,14 @@
         <div class="learn-dot"></div>
         <div>
           <div class="learn-title">The Figma handoff gap is real</div>
-          <div class="learn-text">The desktop file had zero mobile specs. Designing the responsive layouts from first principles is a skill clients at this level consistently need — and don't always know to ask for.</div>
+          <div class="learn-text">The desktop file had zero mobile specs. Designing the responsive layouts from first principles is part of the job, even when the brief doesn't ask for it.</div>
         </div>
       </div>
       <div class="learn-item reveal d1">
         <div class="learn-dot"></div>
         <div>
           <div class="learn-title">Plugin-free WooCommerce integration</div>
-          <div class="learn-text">The cart URL builder is a pure JS function that drops into any WooCommerce theme with one script tag. No plugin, no shortcode, no theme dependency. That's the kind of clean delivery clients remember.</div>
+          <div class="learn-text">The cart URL builder is a pure JS function that drops into any WooCommerce theme with one script tag. No plugin, no shortcode, no theme dependency.</div>
         </div>
       </div>
     </div>
@@ -428,7 +435,7 @@
     <p>Like what you see? Let's work together.</p>
     <div class="footer-btns">
       <a href="mailto:apra.khanna2304@gmail.com" class="btn-main">Get in touch →</a>
-      <a href="../index.html#projects" class="btn-out">← All projects</a>
+      <a href="index.html#projects" class="btn-out">← All projects</a>
     </div>
   </div>
 

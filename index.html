@@ -3,10 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Apra Khanna — Full-Stack WordPress Developer</title>
+    <title>Apra Khanna — Full-Stack Developer · London</title>
     <meta
       name="description"
-      content="Full-Stack WordPress Developer with 3+ years experience. Custom plugins, React apps, geolocation systems. Available for UK roles."
+      content="Full-stack developer in London: React, Next.js, Node.js and PostgreSQL. Payments, concurrency, background jobs, authentication and testing. UK right to work."
+    />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+    <link rel="canonical" href="https://aprak-portfolio.netlify.app/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aprak-portfolio.netlify.app/" />
+    <meta property="og:title" content="Apra Khanna — Full-Stack Developer" />
+    <meta
+      property="og:description"
+      content="Full-stack developer in London: React, Next.js, Node.js and PostgreSQL. Payments, concurrency, background jobs, authentication and testing. UK right to work."
+    />
+    <meta
+      property="og:image"
+      content="https://aprak-portfolio.netlify.app/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Apra Khanna, Full-Stack Developer"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Apra Khanna — Full-Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Full-stack developer in London: React, Next.js, Node.js and PostgreSQL. Payments, concurrency, background jobs, authentication and testing. UK right to work."
+    />
+    <meta
+      name="twitter:image"
+      content="https://aprak-portfolio.netlify.app/og-image.png"
+    />
+    <meta
+      name="twitter:image:alt"
+      content="Apra Khanna, Full-Stack Developer"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -34,6 +72,12 @@
 
       html {
         scroll-behavior: smooth;
+      }
+
+      /* Anchor links land below the fixed nav bar (about 65px tall), so
+         section labels like "Selected work" aren't hidden behind it. */
+      section[id] {
+        scroll-margin-top: 72px;
       }
 
       body {
@@ -188,6 +232,7 @@
       }
 
       .nav-cv {
+        text-decoration: none;
         display: inline-flex;
         align-items: center;
         gap: 6px;
@@ -351,6 +396,15 @@
         box-shadow: 0 4px 20px rgba(208, 90, 20, 0.28);
       }
 
+      /* Three hero buttons fit on one line next to the orbit */
+      .hero-cta {
+        gap: 10px;
+      }
+      .hero-cta .btn-main,
+      .hero-cta .btn-out {
+        padding: 14px 18px;
+      }
+
       .btn-main:hover {
         background: #b84d10;
         transform: translateY(-2px);
@@ -375,6 +429,15 @@
         border-color: var(--orange);
         color: var(--orange);
         transform: translateY(-2px);
+      }
+
+      /* The orbit rings are squares that rotate, so their corners poke out
+         sideways at some angles (scrollWidth 391 at 390px). Clip sideways
+         overflow on the hero's wrapper; its padding is wider than the badges
+         stick out, so nothing visible is cut. `clip` (unlike `hidden`)
+         doesn't turn the wrapper into a scroll container. */
+      .hero-wrap {
+        overflow-x: clip;
       }
 
       /* ORBIT */
@@ -470,13 +533,19 @@
         }
       }
 
+      /* The inner ring spins in reverse, so its labels counter-rotate
+         forwards (+360deg) to stay upright. */
       @keyframes counter-inner {
         from {
           transform: translate(-50%, -50%) rotate(0deg);
         }
         to {
-          transform: translate(-50%, -50%) rotate(-360deg);
+          transform: translate(-50%, -50%) rotate(360deg);
         }
+      }
+
+      .icon-node.sm {
+        font-size: 10px;
       }
 
       .photo-circle {
@@ -633,6 +702,21 @@
         line-height: 1.6;
       }
 
+      /* Smaller "Also worked with" row */
+      .skill-row.minor {
+        padding: 18px 0;
+      }
+      .skill-row.minor:hover {
+        padding: 18px 20px;
+      }
+      .skill-row.minor .skill-big-num {
+        font-size: 32px;
+      }
+      .skill-row.minor .skill-name {
+        font-size: 16px;
+        color: var(--muted);
+      }
+
       /* EXPERIENCE */
       .exp-section-wrap {
         background: var(--dark);
@@ -731,6 +815,13 @@
         font-weight: 400;
       }
 
+      .tl-bullets a {
+        color: var(--bg);
+        text-decoration: underline;
+        text-decoration-color: rgba(208, 90, 20, 0.7);
+        text-underline-offset: 3px;
+      }
+
       .tl-bullets li::before {
         content: "→";
         position: absolute;
@@ -774,12 +865,17 @@
         padding: 22px;
       }
 
+      /* The screenshot fills the panel, cropped from the right so the
+         booking box (price, seats left, "Book tickets") stays visible,
+         leaving a strip at the top for the "Featured Project" badge. */
       .project-feature-image img {
-        position: relative;
-        width: 100%;
-        
-        object-fit: fill;
-        object-position: top center;
+        position: absolute;
+        top: 62px;
+        left: 22px;
+        width: calc(100% - 44px);
+        height: calc(100% - 84px);
+        object-fit: cover;
+        object-position: right top;
         display: block;
         border-radius: 8px;
         transition: transform 0.5s ease;
@@ -856,6 +952,29 @@
         margin: 0 0 18px;
       }
 
+      /* Short line under a project title, e.g. "Commercial production work" */
+      .project-feature-content p.project-label,
+      .project-card-content p.project-label {
+        font-size: 12.5px;
+        font-weight: 600;
+        line-height: 1.5;
+        color: var(--dark);
+        margin: -4px 0 10px;
+      }
+
+      /* Small note, e.g. the free-hosting cold start */
+      .project-feature-content p.project-note,
+      .project-card-content p.project-note {
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--muted);
+        background: rgba(208, 90, 20, 0.06);
+        border-left: 2px solid var(--orange);
+        padding: 8px 10px;
+        border-radius: 4px;
+        margin: -4px 0 18px;
+      }
+
       /* ---------- TECH TAGS ---------- */
 
       .project-stack {
@@ -919,6 +1038,26 @@
 
       .project-feature-content .project-link {
         color: var(--dark);
+      }
+
+      /* Small line of document links under the buttons, e.g. README */
+      .project-feature-content p.project-docs,
+      .project-card-content p.project-docs {
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--muted);
+        margin: 12px 0 0;
+      }
+      .project-docs a {
+        color: var(--dark);
+        font-weight: 600;
+        text-decoration: none;
+        opacity: 0.75;
+        transition: opacity 0.2s ease;
+      }
+      .project-docs a:hover {
+        opacity: 1;
+        text-decoration: underline;
       }
 
       /* ---------- PROJECT GRID ---------- */
@@ -1128,12 +1267,14 @@
       }
 
       .other-project-links small {
+        grid-column: 2;
         font-size: 11px;
         opacity: 0.55;
       }
 
       .other-project-links b {
-        grid-row: span 2;
+        grid-column: 3;
+        grid-row: 1 / span 2;
         font-size: 16px;
         color: var(--orange);
       }
@@ -1145,8 +1286,8 @@
           grid-template-columns: 1fr;
         }
         .project-feature-image {
-          height: 220px;
-          min-height: 220px;
+          height: 280px;
+          min-height: 280px;
         }
         .project-grid {
           grid-template-columns: 1fr;
@@ -1302,18 +1443,25 @@
         overflow: hidden;
       }
 
+      /* Faint "HIRE ME" sits bottom-left, behind the heading,
+         away from the buttons on the right. */
       .contact-band::before {
         content: "HIRE ME";
         position: absolute;
-        right: -20px;
-        top: 50%;
-        transform: translateY(-50%) rotate(90deg);
-        font-size: 80px;
+        left: 40px;
+        bottom: -22px;
+        font-size: 72px;
         font-weight: 700;
-        color: rgba(250, 248, 244, 0.03);
+        color: rgba(250, 248, 244, 0.035);
         letter-spacing: 8px;
         pointer-events: none;
         white-space: nowrap;
+        z-index: 0;
+      }
+
+      .contact-band > * {
+        position: relative;
+        z-index: 1;
       }
 
       .contact-band h2 {
@@ -1406,15 +1554,16 @@
         color: var(--faint);
       }
 
-      /* REVEAL */
-      .reveal {
+      /* REVEAL: only hidden when JS is running (the "js" class is set
+         in <head>), so content stays visible without JavaScript. */
+      .js .reveal {
         opacity: 0;
         transform: translateY(22px);
         transition:
           opacity 0.65s ease,
           transform 0.65s ease;
       }
-      .reveal.on {
+      .js .reveal.on {
         opacity: 1;
         transform: translateY(0);
       }
@@ -1432,14 +1581,53 @@
         display: none;
       }
 
+      /* Compact resume button in the nav bar, phones only */
+      .nav-cv-mobile {
+        display: none;
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      /* REDUCED MOTION */
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          transition-delay: 0s !important;
+        }
+        .orbit-outer,
+        .orbit-inner,
+        .c-outer,
+        .c-inner,
+        .marquee-track,
+        .bg-blob,
+        .bg-blob2,
+        .dot-live {
+          animation: none !important;
+        }
+        .c-outer,
+        .c-inner {
+          transform: translate(-50%, -50%);
+        }
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
       /* RESPONSIVE */
-      @media (max-width: 700px) {
-        #hamburger {
-          display: flex !important;
-        }
-        .nav-links {
-          display: none;
-        }
+      /* Hero stacks (text above the orbit) up to 900px, so the 420px
+         orbit fits on tablets. Phones shrink the orbit further below. */
+      @media (max-width: 900px) {
         .hero {
           flex-direction: column;
           padding-top: 100px;
@@ -1453,6 +1641,19 @@
         }
         .hero-role-row {
           justify-content: center;
+        }
+        .hero-desc {
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+
+      @media (max-width: 700px) {
+        #hamburger {
+          display: flex !important;
+        }
+        .nav-links {
+          display: none;
         }
         .tl-role {
           padding-left: 20px;
@@ -1515,11 +1716,6 @@
           padding-left: 20px;
         }
 
-        .proj-card2.span2 {
-          grid-column: span 1;
-          display: flex;
-          flex-direction: column;
-        }
         .about-stats-row {
           grid-template-columns: 1fr;
         }
@@ -1554,29 +1750,19 @@
           gap: 8px;
           text-align: center;
         }
-        .nav-cv {
-          display: none;
+        .nav-cv-mobile {
+          display: inline-flex;
+        }
+        .nav-links .nav-cv {
+          align-self: flex-start;
+          margin-top: 8px;
         }
         .about-bottom-row {
           display: flex;
           flex-direction: column;
         }
-
-        .proj-card2-flip .flip-front-face,
-        .proj-card2-flip .flip-back-face {
-          position: static;
-          transform: none !important;
-          backface-visibility: visible;
-          transition: none;
-        }
-        .proj-card2-flip {
-          min-height: 690px;
-        }
-        .proj-card2-flip .flip-back-face {
-          display: none;
-        }
-        .flip-hint {
-          display: none;
+        .icon-node.sm {
+          font-size: 8px;
         }
       }
 
@@ -1615,6 +1801,10 @@
           rel="noopener"
           class="nav-logo"
           >aprakhanna<em>↗</em></a
+        >
+        <div class="nav-right">
+        <a href="Apra_Khanna_CV.pdf" download class="nav-cv nav-cv-mobile"
+          >Resume ↓</a
         >
         <button
           id="hamburger"
@@ -1659,6 +1849,7 @@
             "
           ></span>
         </button>
+        </div>
         <ul class="nav-links">
           <li><a href="#skills">Skills</a></li>
           <li><a href="#experience">Experience</a></li>
@@ -1666,7 +1857,7 @@
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
           <li>
-            <a href="apraK_FullStack_automation.pdf" download class="nav-cv"
+            <a href="Apra_Khanna_CV.pdf" download class="nav-cv"
               >Download Resume</a
             >
           </li>
@@ -1675,7 +1866,7 @@
     </nav>
 
     <!-- HERO -->
-    <div class="wrap">
+    <div class="wrap hero-wrap">
       <section class="hero">
         <div class="hero-left">
           <div class="hero-eyebrow">
@@ -1687,7 +1878,7 @@
    <h1 class="hero-name">Apra<br /><span class="hl">Khanna.</span></h1>
 
 <div class="hero-role-row">
-  <div class="role-pill">Software <b>Engineer</b></div>
+  <div class="role-pill">Full-Stack <b>Developer</b></div>
   <div class="role-loc">📍 London, UK</div>
 </div>
 
@@ -1699,18 +1890,18 @@
     margin: -14px 0 14px;
   "
 >
-  Full-Stack · AI · Automation
+  React · Next.js · Node.js · TypeScript
 </p>
           <p class="hero-desc">
-           <p class="hero-desc">
-  Software Engineer with experience building frontend and backend systems
-  using React, TypeScript, Node.js, PHP and APIs. I also build AI-powered
-  automation and GTM workflows, connecting data, business logic and CRM
-  systems to turn real-world requirements into practical software.
-</p>
+            I build web applications end to end: React and Next.js on the
+            front, Node.js, Express and PostgreSQL behind them. I've shipped
+            production work for real businesses, and I'm comfortable with the
+            parts that have to be right: payments and webhooks, race conditions
+            and database locking, background jobs with retries,
+            authentication, and automated testing.
           </p>
           <div class="hero-cta">
-      
+            <a href="#projects" class="btn-main">View my work →</a>
             <a
               href="https://github.com/ap23hp"
               target="_blank"
@@ -1724,53 +1915,44 @@
         <div class="orbit-wrap">
           <div class="orbit-ring ring1"></div>
           <div class="orbit-ring ring2"></div>
-          <div class="orbit-outer">
+          <div class="orbit-outer" aria-hidden="true">
             <div class="icon-node in-orange c-outer" style="top: 0; left: 50%">
               React
             </div>
             <div
-              class="icon-node in-orange c-outer"
+              class="icon-node in-dark c-outer"
               style="top: 50%; left: 100%"
             >
-              TS
+              Next
             </div>
             <div
               class="icon-node in-orange c-outer"
               style="top: 100%; left: 50%"
             >
-              JS
+              TS
             </div>
             <div class="icon-node in-light c-outer" style="top: 50%; left: 0%">
-              Git
+              Node
             </div>
           </div>
-          <div class="orbit-inner">
+          <div class="orbit-inner" aria-hidden="true">
             <div
-              class="icon-node in-light c-inner"
-              style="top: 0; left: 50%; font-size: 11px"
+              class="icon-node in-dark c-inner sm"
+              style="top: 0; left: 50%"
             >
-              WP
+              Postgres
             </div>
             <div
-              class="icon-node in-dark c-inner"
-              style="top: 50%; left: 100%; font-size: 11px"
+              class="icon-node in-light c-inner sm"
+              style="top: 100%; left: 50%"
             >
-              PHP
-            </div>
-            <div class="icon-node in-dark c-inner" style="top: 100%; left: 50%">
-              SQL
-            </div>
-            <div
-              class="icon-node in-orange c-inner"
-              style="top: 50%; left: 0%; font-size: 11px"
-            >
-              Next
+              Prisma
             </div>
           </div>
           <div class="photo-circle">
             <img
               src="apra.jpg.jpeg"
-              alt="Apra Khanna"
+              alt="Portrait of Apra Khanna"
               onerror="
                 this.style.display = 'none';
                 this.nextElementSibling.style.display = 'flex';
@@ -1783,7 +1965,7 @@
     </div>
 
     <!-- MARQUEE -->
-    <div class="marquee-strip">
+    <div class="marquee-strip" aria-hidden="true">
       <div class="marquee-track" id="mtrack"></div>
     </div>
 
@@ -1794,56 +1976,15 @@
           <div class="sec-eye">What I do</div>
           <div class="sec-title">Skills &amp; Expertise</div>
         </div>
-        <div class="skills-list">
-          <div class="skill-row reveal">
-            <div class="skill-big-num">01</div>
-            <div class="skill-name">GTM &amp; Automation</div>
-            <div class="skill-desc">
-              Clay, n8n, HubSpot API, webhook-driven workflows, ICP scoring,
-              lead enrichment, CRM automation
-            </div>
-          </div>
-          <div class="skill-row reveal d1">
-            <div class="skill-big-num">02</div>
-            <div class="skill-name">AI &amp; Data</div>
-            <div class="skill-desc">
-              Claude API, LLM workflows, structured outputs, validation, JSON
-              transformation, prompt design
-            </div>
-          </div>
-          <div class="skill-row reveal d2">
-            <div class="skill-big-num">03</div>
-            <div class="skill-name">Backend &amp; Integrations</div>
-            <div class="skill-desc">
-              Node.js, Express, TypeScript, JavaScript, REST APIs, PostgreSQL,
-              AJAX, Companies House API
-            </div>
-          </div>
-          <div class="skill-row reveal d1">
-            <div class="skill-big-num">04</div>
-            <div class="skill-name">Web</div>
-            <div class="skill-desc">
-              React.js, WordPress &amp; PHP (custom plugins, Bricks Builder,
-              CPTs, geolocation rendering), HTML5, CSS3
-            </div>
-          </div>
-          <div class="skill-row reveal d2">
-            <div class="skill-big-num">05</div>
-            <div class="skill-name">Performance &amp; SEO</div>
-            <div class="skill-desc">
-              Core Web Vitals, PageSpeed optimisation, Schema markup,
-              cross-browser compatibility
-            </div>
-          </div>
-          <div class="skill-row reveal d3">
-            <div class="skill-big-num">06</div>
-            <div class="skill-name">Tools &amp; Workflow</div>
-            <div class="skill-desc">
-              Git, GitHub, Postman, Google Tag Manager, Google Conversions API,
-              Figma, remote-first collaboration
-            </div>
-          </div>
-        </div>
+        <!-- Rows are built from the `skillGroups` array in the script at the
+             bottom of this page (the marquee uses the same data). -->
+        <div class="skills-list" id="skills-list"></div>
+        <noscript>
+          <p class="skill-desc">
+            React, Next.js, TypeScript, Node.js, Express, PostgreSQL, Prisma,
+            Jest, Playwright, GitHub Actions, Docker.
+          </p>
+        </noscript>
       </section>
     </div>
 
@@ -1868,51 +2009,28 @@
                 <div class="tl-role">Full Stack Web Developer</div>
                 <ul class="tl-bullets">
                   <li>
-                    Built a custom backend lead-capture system with admin
-                    dashboard, form validation, and email notifications,
-                    persisting enquiries to a custom database table.
+                    Built a custom WordPress plugin (4,000+ lines of PHP) with
+                    URL rewrite rules that generate 100+ city/service pages from
+                    one template, with no pages created by hand.
                   </li>
                   <li>
-                    Integrated Google Tag Manager &amp; the Conversions API for
-                    lead attribution and conversion tracking across 12 cities.
+                    Built a backend lead-capture system: a custom database
+                    table, form validation, an admin dashboard and email
+                    notifications.
                   </li>
                   <li>
-                    Worked directly with the Canadian parent company team in BC,
-                    gaining hands-on remote-first, cross-border stakeholder
-                    collaboration experience.
+                    Designed 3-tier geolocation (IP → postcode fallback → Haversine
+                    distance) to show visitors regional content.
                   </li>
                   <li>
-                    Built custom WordPress plugin (4,000+ lines of PHP) with
-                    intelligent URL rewrite rules enabling 100+ service pages
-                    without manual creation.
+                    Set up Google Tag Manager and the Conversions API for lead
+                    attribution across 12 cities, plus JSON-LD structured data.
                   </li>
                   <li>
-                    Engineered a 3-tier geolocation fallback chain (GPS → IP →
-                    postal code) to automate content routing across cities,
-                    reducing new-city setup time by an estimated 60%.
-                  </li>
-                  <li>
-                    Wrote JavaScript extensively for dynamic UI behavior —
-                    geolocation detection flow, form validation, and interactive
-                    content rendering across the plugin.
-                  </li>
-                  <li>
-                    Evaluated and optimized performance for a client's headless
-                    architecture (React frontend + WordPress backend) for a
-                    Canada-based project.
-                  </li>
-                  <li>
-                    Implemented JSON-LD structured data (LocalBusiness, Service,
-                    BreadcrumbList) optimized for Google Local Pack rankings.
-                  </li>
-                  <li>
-                    Optimized Core Web Vitals: 57% LCP improvement (4.2s →
-                    1.8s), 75% FID improvement (180ms → 45ms), 73% CLS
-                    improvement (0.15 → 0.04)
-                  </li>
-                  <li>
-                    Deployed fully customized website to production
-                    (milanielectric.com) — live with international clients.
+                    Built and deployed to production:
+                    <a href="https://www.milanielectric.com/" target="_blank" rel="noopener"
+                      >Live site ↗</a
+                    >
                   </li>
                 </ul>
               </div>
@@ -1924,7 +2042,7 @@
                 <div class="tl-company">Compunnel Software Group, Inc.</div>
               </div>
               <div class="tl-right">
-                <div class="tl-role">Software Developer — Frontend</div>
+                <div class="tl-role">Software Developer</div>
                 <ul class="tl-bullets">
                   <li>
                     Built and enhanced reusable TypeScript/React components for
@@ -1937,10 +2055,8 @@
                     using Redux across a large, interconnected codebase.
                   </li>
                   <li>
-                    Diagnosed complex UI and data-flow issues — including a
-                    bookmarking feature bug — and collaborated with stakeholders
-                    across testers, designers, and project managers to deliver
-                    fixes and features.
+                    Built TypeScript/React components and Node.js/Express REST
+                    APIs for the bookmark feature on Red Hat's eBook platform.
                   </li>
                   <li>
                     Applied WCAG 2.1 accessibility standards and Material Design
@@ -2033,202 +2149,27 @@
           <div class="sec-title">Projects that solve real problems.</div>
         </div>
 
-        <div class="project-showcase">
+        <noscript>
+          <p class="skill-desc">
+            Project cards need JavaScript. You can see all my work on
+            <a href="https://github.com/ap23hp">GitHub</a>.
+          </p>
+        </noscript>
 
-          <!-- FEATURED PROJECT -->
-          <article class="project-feature">
-            <div class="project-feature-image">
-              <div class="project-feature-placeholder">gtm1.png</div>
-              <img src="gtm1.png" alt="GTM Account Research Engine" loading="lazy" onerror="this.style.display='none'" />
-              <div class="project-feature-badge">Featured Project</div>
-            </div>
+        <!-- Cards are built from the `projects` array in the script at the
+             bottom of this page. To add a project, add one entry there. -->
+        <div class="project-showcase" id="project-showcase">
+          <div id="project-featured"></div>
+          <div class="project-grid" id="project-grid"></div>
 
-            <div class="project-feature-content">
-              <div class="project-meta">
-                <span>01</span>
-                <span>AI · Automation · Full-Stack</span>
-              </div>
-
-              <h3>GTM Account Research Engine</h3>
-
-              <p>
-                An end-to-end full-stack GTM application that verifies UK companies,
-                scores ICP fit, researches hiring and funding signals with Claude,
-                generates evidence-backed sales briefs and connects qualified
-                accounts with CRM workflows.
-              </p>
-
-              <div class="project-stack">
-                <span>Node.js</span>
-                <span>TypeScript</span>
-                <span>PostgreSQL</span>
-                <span>Claude</span>
-                <span>Companies House</span>
-                <span>Clay</span>
-                <span>n8n</span>
-                <span>HubSpot</span>
-              </div>
-
-              <div class="project-actions">
-                <a href="https://frontend-apra-k.vercel.app/" target="_blank" rel="noopener" class="project-btn">Live Demo ↗</a>
-                <a href="https://github.com/ap23hp/gtm-account-research-engine" target="_blank" rel="noopener" class="project-link">GitHub ↗</a>
-              </div>
-            </div>
-          </article>
-
-          <!-- PROJECT GRID -->
-          <div class="project-grid">
-
-            <!-- MILANI -->
-            <article class="project-card">
-              <div class="project-card-image">
-                <div class="project-card-placeholder">MilaniElectric.png</div>
-                <img src="MilaniElectric.png" alt="Milani Core" loading="lazy" onerror="this.style.display='none'" />
-              </div>
-              <div class="project-card-content">
-                <div class="project-meta">
-                  <span>02</span>
-                  <span>Full-Stack · Production</span>
-                </div>
-                <h3>Milani Core</h3>
-                <p>
-                  Custom full-stack WordPress system with backend lead capture,
-                  database persistence, conversion tracking, geolocation routing
-                  and 100+ programmatic service and city pages.
-                </p>
-                <div class="project-stack">
-                  <span>PHP</span>
-                  <span>WordPress</span>
-                  <span>JavaScript</span>
-                  <span>MySQL</span>
-                  <span>GTM</span>
-                </div>
-                <div class="project-actions">
-                  <a href="https://milanielec1dev.wpenginepowered.com/vancouver/" target="_blank" rel="noopener" class="project-btn">Live Site ↗</a>
-                  <a href="milani-case-study.html" class="project-link">Case Study →</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- EYECARE -->
-            <article class="project-card">
-              <div class="project-card-image">
-                <div class="project-card-placeholder">EyeCareConnect.png</div>
-                <img src="EyeCareConnect.png" alt="EyeCare Connect" loading="lazy" onerror="this.style.display='none'" />
-              </div>
-              <div class="project-card-content">
-                <div class="project-meta">
-                  <span>03</span>
-                  <span>Full-Stack · React</span>
-                </div>
-                <h3>EyeCare Connect</h3>
-                <p>
-                  Full-stack healthcare platform focused on appointment booking,
-                  user flows and API-driven application functionality.
-                </p>
-                <div class="project-stack">
-                  <span>React</span>
-                  <span>TypeScript</span>
-                  <span>Next.js</span>
-                  <span>APIs</span>
-                </div>
-                <div class="project-actions">
-                  <a href="https://eyecare-connect-b8anc9b97-apra-k.vercel.app/" target="_blank" rel="noopener" class="project-btn">Live Demo ↗</a>
-                  <a href="https://github.com/ap23hp/eyecare-connect" target="_blank" rel="noopener" class="project-link">GitHub ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- AI CHEF -->
-            <article class="project-card">
-              <div class="project-card-image">
-                <div class="project-card-placeholder">ai-chef.png</div>
-                <img src="ai-chef.png" alt="AI Chef" loading="lazy" onerror="this.style.display='none'" />
-              </div>
-              <div class="project-card-content">
-                <div class="project-meta">
-                  <span>04</span>
-                  <span>AI · API</span>
-                </div>
-                <h3>AI Chef</h3>
-                <p>
-                  AI-powered recipe application that turns ingredients into
-                  personalised recipe suggestions through an API-driven React
-                  interface.
-                </p>
-                <div class="project-stack">
-                  <span>React</span>
-                  <span>JavaScript</span>
-                  <span>AI API</span>
-                  <span>Netlify Functions</span>
-                </div>
-                <div class="project-actions">
-                  <a href="https://ai-chef-react-by-apra.netlify.app/" target="_blank" rel="noopener" class="project-btn">Live Demo ↗</a>
-                  <a href="https://github.com/ap23hp/AI-Chef-React" target="_blank" rel="noopener" class="project-link">GitHub ↗</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- GTG -->
-            <article class="project-card">
-              <div class="project-card-image">
-                <div class="project-card-placeholder">GTGPerfumes.png</div>
-                <img src="GTGPerfumes.png" alt="GTG Perfumes" loading="lazy" onerror="this.style.display='none'" />
-              </div>
-              <div class="project-card-content">
-                <div class="project-meta">
-                  <span>05</span>
-                  <span>Frontend · E-Commerce</span>
-                </div>
-                <h3>GTG Perfumes</h3>
-                <p>
-                  Responsive e-commerce experience focused on polished UI,
-                  product presentation and conversion-oriented frontend design.
-                </p>
-                <div class="project-stack">
-                  <span>HTML</span>
-                  <span>CSS</span>
-                  <span>JavaScript</span>
-                  <span>Responsive UI</span>
-                </div>
-                <div class="project-actions">
-                  <a href="https://gtgp.netlify.app/" target="_blank" rel="noopener" class="project-btn">Live Site ↗</a>
-                  <a href="gtg.html" class="project-link">Case Study →</a>
-                </div>
-              </div>
-            </article>
-
-          </div>
-
-          <!-- OTHER PROJECTS -->
+          <!-- EARLIER WORK -->
           <div class="other-projects">
             <div>
-              <span class="other-label">Other Projects</span>
-              <h3>More things I've built.</h3>
+              <span class="other-label">Earlier work</span>
+              <h3>Smaller projects from when I started.</h3>
             </div>
-
-            <div class="other-project-links">
-              <a href="https://ap23hp.github.io/Weather-App/" target="_blank" rel="noopener">
-                <div class="other-thumb">
-                  <div class="other-thumb-placeholder">weather-app.png</div>
-                  <img src="weather-app.png" alt="Weather App" loading="lazy" onerror="this.style.display='none'" />
-                </div>
-                <span>Weather App</span>
-                <small>JavaScript · API</small>
-                <b>↗</b>
-              </a>
-              <a href="https://tenzies-game-apra.netlify.app/" target="_blank" rel="noopener">
-                <div class="other-thumb">
-                  <div class="other-thumb-placeholder">tenzies-game.png</div>
-                  <img src="tenzies-game.png" alt="Tenzies Game" loading="lazy" onerror="this.style.display='none'" />
-                </div>
-                <span>Tenzies Game</span>
-                <small>React · JavaScript</small>
-                <b>↗</b>
-              </a>
-            </div>
+            <div class="other-project-links" id="earlier-work"></div>
           </div>
-
         </div>
       </section>
     </div>
@@ -2248,27 +2189,22 @@
           <h3>Hi, I'm Apra 👋</h3>
 
           <p>
-            I'm a software engineer who enjoys building products and systems
-            across the stack — from <strong>React and TypeScript</strong>
-            interfaces to <strong>Node.js, APIs, databases and backend
-            integrations</strong>.
+            I'm a full-stack developer in London. I've built production
+            features commercially: a custom WordPress platform with lead
+            capture, conversion tracking and 100+ generated city and service
+            pages for <strong>Milani Electric and Solar</strong>, and React
+            components and Node.js APIs for Red Hat's eBook platform at
+            <strong>Compunnel</strong>.
           </p>
 
           <p>
-            I've worked on client-facing platforms, production websites and
-            custom backend systems, often taking projects from requirements
-            through development and deployment. Along the way, I've also
-            worked closely with stakeholders, translated business needs into
-            technical solutions and built systems designed around real users,
-            leads and business outcomes.
-          </p>
-
-          <p>
-            More recently, I've been extending that engineering foundation into
-            <strong>AI and automation</strong> — building workflows that connect
-            APIs, data enrichment, business logic and CRM systems. My GTM
-            account research project brings these skills together using
-            <strong>Claude, Clay, n8n, Companies House and HubSpot</strong>.
+            I work mostly in <strong>React, Next.js and TypeScript</strong>,
+            with <strong>Node.js, Express and PostgreSQL</strong> behind them.
+            I'm comfortable with Stripe payments and webhooks, preventing
+            double bookings with transactions and row locks, job queues with
+            retries and backoff, session and OAuth authentication,
+            accessibility, and testing at every level, from unit tests to
+            Playwright.
           </p>
 
           <div class="loc-badge">
@@ -2355,94 +2291,277 @@
         });
       });
 
-      const skills = [
-        "React.js",
-        "TypeScript",
-        "JavaScript ES6+",
-        "Next.js",
-        "PHP",
-        "WordPress",
-        "Google Maps API",
-        "AJAX",
-        "Node.js",
-        "Tailwind CSS",
-        "REST APIs",
-        "Git & GitHub",
-        "Bricks Builder",
-        "Schema.org",
-        "WCAG 2.1",
-        "WP Engine",
-        "Netlify",
-        "Figma",
+      /* =====================================================
+         DATA: edit these arrays to update the page.
+         - skillGroups: the Skills rows AND the marquee strip.
+         - projects: the project cards, in display order.
+           The entry with `featured: true` is the big card.
+         - earlierWork: the small "Earlier work" links.
+         ===================================================== */
+      const skillGroups = [
+        {
+          name: "Frontend",
+          items: ["React", "Next.js (App Router, Server Components)", "TypeScript", "JavaScript", "Tailwind CSS", "HTML & CSS", "Accessibility (WCAG, axe)"],
+        },
+        {
+          name: "Backend & APIs",
+          items: ["Node.js", "Express", "REST APIs", "Zod", "Stripe (Checkout + webhooks)", "Sessions & OAuth 2.0", "pg-boss", "Resend"],
+        },
+        {
+          name: "Databases",
+          items: ["PostgreSQL", "Prisma", "Indexing with EXPLAIN ANALYZE", "Redis (Upstash)", "MySQL"],
+        },
+        {
+          name: "Testing",
+          items: ["Jest", "Supertest", "React Testing Library", "Playwright"],
+        },
+        {
+          name: "DevOps & performance",
+          items: ["GitHub Actions", "Docker", "Vercel", "Render", "Netlify", "Git", "Core Web Vitals"],
+        },
+        {
+          name: "Also worked with",
+          minor: true,
+          items: ["WordPress & PHP", "Google Tag Manager", "Clay", "n8n", "HubSpot", "Claude API"],
+        },
       ];
-      const track = document.getElementById("mtrack");
-      const html = [...skills, ...skills]
-        .map(
-          (s) => `<div class="marquee-item"><div class="mdot"></div>${s}</div>`,
-        )
-        .join("");
-      track.innerHTML = html + html;
+
+      const projects = [
+        {
+          id: "tixbook",
+          featured: true,
+          title: "Tixbook",
+          category: "Full-Stack · Next.js + Express",
+          image: "tixbook-event.png",
+          imageAlt: "Tixbook event page for Jazz in the Park, showing the date, venue, a £12 ticket price, 38 of 40 seats left and a Book tickets button",
+          description: "An event booking app where the same seat is never sold twice. Seats are held for 5 minutes under a Postgres row lock, and idempotency keys make repeated clicks count once. Payment is confirmed only by Stripe's signed webhook (test mode), and confirmation emails go through a pg-boss job queue saved in the same transaction. Includes an organiser dashboard and a phone-camera door scanner. About 230 API tests, 189 web tests and 20 Playwright end-to-end tests. Indexes cut list queries from 2.5–12.5 ms to under 0.2 ms on seeded test data.",
+          note: "The API runs on a free plan, so the first load can take up to a minute.",
+          tags: ["Next.js", "TypeScript", "Express", "PostgreSQL", "Prisma", "Stripe", "pg-boss", "Redis (Upstash)", "Playwright", "GitHub Actions", "Docker"],
+          links: [
+            { text: "Live app ↗", href: "https://tix-book.vercel.app", primary: true },
+            { text: "GitHub ↗", href: "https://github.com/ap23hp/Tix-book" },
+          ],
+          // Shown as one small line of text links under the buttons
+          docs: [
+            { text: "README ↗", href: "https://github.com/ap23hp/Tix-book#readme" },
+            { text: "DECISIONS.md ↗", href: "https://github.com/ap23hp/Tix-book/blob/main/DECISIONS.md" },
+          ],
+        },
+        {
+          id: "milani",
+          title: "Milani Core",
+          category: "Full-Stack · Production",
+          label: "Commercial production work for Milani Electric and Solar, Canada",
+          image: "MilaniElectric.webp",
+          imageAlt: "Full-page screenshot of the Milani Electric and Solar Vancouver homepage",
+          description: "A custom WordPress platform built for a real business: a plugin with rewrite rules that generates 100+ city/service pages from one template, 3-tier geolocation (IP → postcode fallback → Haversine distance), backend lead capture with an admin dashboard, and conversion tracking.",
+          tags: ["PHP", "WordPress", "JavaScript", "MySQL", "GTM"],
+          links: [
+            { text: "Live site ↗", href: "https://www.milanielectric.com/", primary: true },
+            { text: "Case Study →", href: "milani-case-study.html", internal: true },
+          ],
+        },
+        {
+          id: "lease",
+          title: "LEASE Enquiry Triage Prototype",
+          category: "Take-home exercise",
+          label: "Take-home exercise for the Leasehold Advisory Service (LEASE) developer role",
+          image: "lease-triage.png",
+          imageAlt: "LEASE triage prototype: the enquiry 'My landlord increased my service charge' matched to the Costs and charges category, with a plain-English next step",
+          description: "Leaseholders describe their situation in their own words, and the app points them to one of 7 leasehold categories with a plain-English next step (not legal advice). Rule-based keyword matching in an Express API, a React (Vite) form with example questions, and Jest tests on the triage logic. It comes with a written plan, a quality and security review, an accessibility check (focus, live regions, WCAG contrast) and a note on how I used AI.",
+          tags: ["React", "Vite", "Node.js", "Express", "Jest"],
+          links: [
+            { text: "GitHub ↗", href: "https://github.com/ap23hp/lease-triage-prototype", primary: true },
+          ],
+        },
+        {
+          id: "sse",
+          title: "Live Meeting Dashboard (SSE)",
+          category: "Backend · Real-time",
+          image: "live-meeting-dashboard.png",
+          imageAlt: "Live Meeting Dashboard card showing the current speaker, participant count and vote count",
+          description: "A server pushes simulated meeting data (speaker status, participant counts, vote tallies) to the browser every 3 seconds over one Server-Sent Events connection. There's no polling, and connections are cleaned up when the browser disconnects.",
+          tags: ["Node.js", "Express", "JavaScript", "Server-Sent Events"],
+          links: [
+            { text: "GitHub ↗", href: "https://github.com/ap23hp/live-meeting-dashboard-sse", primary: true },
+          ],
+        },
+        {
+          id: "eyecare",
+          title: "EyeCare Connect",
+          category: "Frontend · Next.js",
+          image: "EyeCareConnect.webp",
+          imageAlt: "EyeCare Connect homepage with the headline 'Clear vision starts with the right care' and a list of conditions the clinic assesses",
+          description: "A booking website for an eye care clinic, designed and built end to end. A 5-step booking flow managed with a typed useReducer state machine, Next.js API routes that send booking and contact emails through Resend, and a custom Tailwind design system. Mobile-first, deployed on Vercel.",
+          tags: ["Next.js", "TypeScript", "Tailwind CSS", "Resend"],
+          links: [
+            { text: "Live Site ↗", href: "https://eyecare-connect.vercel.app", primary: true },
+            { text: "GitHub ↗", href: "https://github.com/ap23hp/eyecare-connect" },
+          ],
+        },
+        {
+          id: "gtg",
+          title: "GTG Perfumes",
+          category: "Frontend · E-Commerce",
+          image: "GTGPerfumes.webp",
+          imageAlt: "GTG Perfumes subscription page with a product image gallery and subscription plan options",
+          description: "Responsive e-commerce experience focused on polished UI, product presentation and conversion-oriented frontend design.",
+          tags: ["HTML", "CSS", "JavaScript", "Responsive UI"],
+          links: [
+            { text: "Live Site ↗", href: "https://gtgp.netlify.app/", primary: true },
+            { text: "Case Study →", href: "gtg.html", internal: true },
+          ],
+        },
+        {
+          id: "gtm",
+          title: "GTM Account Research Engine",
+          category: "Prototype",
+          image: "gtm1.png",
+          imageAlt: "GTM Account Research Engine showing a UK company's ICP fit score and score breakdown",
+          description: "A prototype that verifies UK companies, scores ICP fit, researches hiring and funding signals with Claude, and writes evidence-backed sales briefs.",
+          tags: ["Node.js", "TypeScript", "PostgreSQL", "Claude", "Companies House"],
+          links: [
+            { text: "GitHub ↗", href: "https://github.com/ap23hp/gtm-account-research-engine", primary: true },
+          ],
+        },
+      ];
+
+      const earlierWork = [
+        { title: "Weather App", stack: "JavaScript · API", image: "weather-app.png", imageAlt: "Weather App dashboard", href: "https://ap23hp.github.io/Weather-App/" },
+        { title: "Tenzies Game", stack: "React · JavaScript", image: "tenzies-game.webp", imageAlt: "Tenzies dice game", href: "https://tenzies-game-apra.netlify.app/" },
+        { title: "AI Chef", stack: "React · AI API", image: "ai-chef.webp", imageAlt: "AI Chef recipe app", href: "https://ai-chef-react-by-apra.netlify.app/" },
+      ];
+
+      /* =====================================================
+         RENDERING: builds the markup from the data above.
+         ===================================================== */
+      const esc = (s) =>
+        String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+      const pad = (n) => String(n).padStart(2, "0");
+
+      function linkHtml(l) {
+        const cls = l.primary ? "project-btn" : "project-link";
+        const ext = l.internal ? "" : ' target="_blank" rel="noopener"';
+        return `<a href="${esc(l.href)}"${ext} class="${cls}">${esc(l.text)}</a>`;
+      }
+
+      function projectBody(p, n) {
+        return `
+          <div class="project-meta"><span>${pad(n)}</span><span>${esc(p.category)}</span></div>
+          <h3>${esc(p.title)}</h3>
+          ${p.label ? `<p class="project-label">${esc(p.label)}</p>` : ""}
+          <p>${esc(p.description)}</p>
+          ${p.note ? `<p class="project-note">${esc(p.note)}</p>` : ""}
+          <div class="project-stack">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
+          <div class="project-actions">${p.links.map(linkHtml).join("")}</div>
+          ${
+            p.docs
+              ? `<p class="project-docs">Docs: ${p.docs
+                  .map((d) => `<a href="${esc(d.href)}" target="_blank" rel="noopener">${esc(d.text)}</a>`)
+                  .join(" · ")}</p>`
+              : ""
+          }`;
+      }
+
+      function renderProjects() {
+        const featured = [];
+        const grid = [];
+        projects.forEach((p, i) => {
+          const n = i + 1;
+          const img = `<img src="${esc(p.image)}" alt="${esc(p.imageAlt)}" loading="lazy" onerror="this.style.display='none'" />`;
+          if (p.featured) {
+            featured.push(`
+              <article class="project-feature" id="${esc(p.id)}">
+                <div class="project-feature-image">
+                  ${img}
+                  <div class="project-feature-badge">Featured Project</div>
+                </div>
+                <div class="project-feature-content">${projectBody(p, n)}</div>
+              </article>`);
+          } else {
+            grid.push(`
+              <article class="project-card" id="${esc(p.id)}">
+                <div class="project-card-image">${img}</div>
+                <div class="project-card-content">${projectBody(p, n)}</div>
+              </article>`);
+          }
+        });
+        document.getElementById("project-featured").innerHTML = featured.join("");
+        document.getElementById("project-grid").innerHTML = grid.join("");
+
+        document.getElementById("earlier-work").innerHTML = earlierWork
+          .map(
+            (w) => `
+            <a href="${esc(w.href)}" target="_blank" rel="noopener">
+              <div class="other-thumb">
+                <img src="${esc(w.image)}" alt="${esc(w.imageAlt)}" loading="lazy" onerror="this.style.display='none'" />
+              </div>
+              <span>${esc(w.title)}</span>
+              <small>${esc(w.stack)}</small>
+              <b aria-hidden="true">↗</b>
+            </a>`,
+          )
+          .join("");
+      }
+
+      function renderSkills() {
+        const delays = ["", "d1", "d2", "d1", "d2", "d3"];
+        document.getElementById("skills-list").innerHTML = skillGroups
+          .map(
+            (g, i) => `
+            <div class="skill-row reveal ${delays[i % delays.length]}${g.minor ? " minor" : ""}">
+              <div class="skill-big-num">${pad(i + 1)}</div>
+              <div class="skill-name">${esc(g.name)}</div>
+              <div class="skill-desc">${g.items.map(esc).join(", ")}</div>
+            </div>`,
+          )
+          .join("");
+
+        // Marquee: every skill once, repeated so the loop is seamless
+        // (the track scrolls by -50%, so it needs two identical halves).
+        // Brackets are dropped in the strip: "Next.js (App Router…)" → "Next.js".
+        const items = skillGroups
+          .flatMap((g) => g.items)
+          .map((s) => s.replace(/\s*\(.*\)$/, ""))
+          .map((s) => `<div class="marquee-item"><div class="mdot"></div>${esc(s)}</div>`)
+          .join("");
+        document.getElementById("mtrack").innerHTML = items + items;
+      }
+
+      renderSkills();
+      renderProjects();
+
+      /* =====================================================
+         REVEAL ON SCROLL + ANCHOR SCROLLING
+         ===================================================== */
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
       const reveals = document.querySelectorAll(".reveal");
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) e.target.classList.add("on");
-          });
-        },
-        { threshold: 0.08 },
-      );
-      reveals.forEach((el) => obs.observe(el));
+      if ("IntersectionObserver" in window) {
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) e.target.classList.add("on");
+            });
+          },
+          { threshold: 0.08 },
+        );
+        reveals.forEach((el) => obs.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add("on"));
+      }
 
       document.querySelectorAll('a[href^="#"]').forEach((a) => {
         a.addEventListener("click", (e) => {
           const href = a.getAttribute("href");
           if (href === "#") return;
-          e.preventDefault();
           const t = document.querySelector(href);
-          if (t) t.scrollIntoView({ behavior: "smooth", block: "start" });
+          if (!t) return;
+          e.preventDefault();
+          t.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          history.replaceState(null, "", href);
         });
       });
-
-      function makeFlipCard(id) {
-        const card = document.querySelector(id);
-        if (!card) return;
-        const front = card.querySelector(".flip-front-face");
-        const back = card.querySelector(".flip-back-face");
-
-        function syncHeight() {
-          const isFlipped = card.classList.contains("is-flipped");
-          const active = isFlipped ? back : front;
-          const inactive = isFlipped ? front : back;
-
-          // measure inactive (hidden) face
-          inactive.style.position = "static";
-          inactive.style.transform = "none";
-          inactive.style.visibility = "hidden";
-          const inactiveH = inactive.offsetHeight;
-          inactive.style.position = "";
-          inactive.style.transform = "";
-          inactive.style.visibility = "";
-
-          // measure active face normally
-          const activeH = active.offsetHeight;
-
-          const h = isFlipped ? activeH : inactiveH;
-          card.style.height = h + "px";
-          card.parentElement.style.minHeight = h + "px";
-        }
-        syncHeight();
-        card.addEventListener("click", function (e) {
-          if (e.target.closest("a")) return;
-          this.classList.toggle("is-flipped");
-          syncHeight();
-        });
-      }
-
-      makeFlipCard("#flipCard0");
-      makeFlipCard("#flipCard1");
-      makeFlipCard("#flipCard2");
-      makeFlipCard("#flipCard3");
     </script>
   </body>
 </html>
