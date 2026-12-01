@@ -425,6 +425,15 @@
         transform: translateY(-2px);
       }
 
+      /* The orbit rings are squares that rotate, so their corners poke out
+         sideways at some angles (scrollWidth 391 at 390px). Clip sideways
+         overflow on the hero's wrapper; its padding is wider than the badges
+         stick out, so nothing visible is cut. `clip` (unlike `hidden`)
+         doesn't turn the wrapper into a scroll container. */
+      .hero-wrap {
+        overflow-x: clip;
+      }
+
       /* ORBIT */
       .orbit-wrap {
         flex-shrink: 0;
@@ -850,12 +859,17 @@
         padding: 22px;
       }
 
+      /* The screenshot fills the panel (cropped from the top-left, so the
+         event title and date stay visible), leaving a strip at the top for
+         the "Featured Project" badge. */
       .project-feature-image img {
-        position: relative;
-        width: 100%;
-        
-        object-fit: fill;
-        object-position: top center;
+        position: absolute;
+        top: 62px;
+        left: 22px;
+        width: calc(100% - 44px);
+        height: calc(100% - 84px);
+        object-fit: cover;
+        object-position: left top;
         display: block;
         border-radius: 8px;
         transition: transform 0.5s ease;
@@ -1018,6 +1032,26 @@
 
       .project-feature-content .project-link {
         color: var(--dark);
+      }
+
+      /* Small line of document links under the buttons, e.g. README */
+      .project-feature-content p.project-docs,
+      .project-card-content p.project-docs {
+        font-size: 12px;
+        line-height: 1.5;
+        color: var(--muted);
+        margin: 12px 0 0;
+      }
+      .project-docs a {
+        color: var(--dark);
+        font-weight: 600;
+        text-decoration: none;
+        opacity: 0.75;
+        transition: opacity 0.2s ease;
+      }
+      .project-docs a:hover {
+        opacity: 1;
+        text-decoration: underline;
       }
 
       /* ---------- PROJECT GRID ---------- */
@@ -1246,8 +1280,8 @@
           grid-template-columns: 1fr;
         }
         .project-feature-image {
-          height: 220px;
-          min-height: 220px;
+          height: 280px;
+          min-height: 280px;
         }
         .project-grid {
           grid-template-columns: 1fr;
@@ -1817,7 +1851,7 @@
     </nav>
 
     <!-- HERO -->
-    <div class="wrap">
+    <div class="wrap hero-wrap">
       <section class="hero">
         <div class="hero-left">
           <div class="hero-eyebrow">
@@ -2294,6 +2328,9 @@
           links: [
             { text: "Live app ↗", href: "https://tix-book.vercel.app", primary: true },
             { text: "GitHub ↗", href: "https://github.com/ap23hp/Tix-book" },
+          ],
+          // Shown as one small line of text links under the buttons
+          docs: [
             { text: "README ↗", href: "https://github.com/ap23hp/Tix-book#readme" },
             { text: "DECISIONS.md ↗", href: "https://github.com/ap23hp/Tix-book/blob/main/DECISIONS.md" },
           ],
@@ -2303,7 +2340,7 @@
           title: "Milani Core",
           category: "Full-Stack · Production",
           label: "Commercial production work for Milani Electric & Solar, Canada",
-          image: "MilaniElectric.png",
+          image: "MilaniElectric.webp",
           imageAlt: "Full-page screenshot of the Milani Electric & Solar Vancouver homepage",
           description: "A custom WordPress platform built for a real business: a plugin with rewrite rules that generates city and service pages from one template, geolocation routing to the visitor's city, backend lead capture with an admin dashboard, and conversion tracking.",
           tags: ["PHP", "WordPress", "JavaScript", "MySQL", "GTM"],
@@ -2341,7 +2378,7 @@
           id: "eyecare",
           title: "EyeCare Connect",
           category: "Frontend · Next.js",
-          image: "EyeCareConnect.png",
+          image: "EyeCareConnect.webp",
           imageAlt: "EyeCare Connect homepage with the headline 'Clear vision starts with the right care' and a list of conditions the clinic assesses",
           description: "A booking website for an eye care clinic, designed and built end to end. A 5-step booking flow managed with a typed useReducer state machine, Next.js API routes that send booking and contact emails through Resend, and a custom Tailwind design system. Mobile-first, deployed on Vercel.",
           tags: ["Next.js", "TypeScript", "Tailwind CSS", "Resend"],
@@ -2354,7 +2391,7 @@
           id: "gtg",
           title: "GTG Perfumes",
           category: "Frontend · E-Commerce",
-          image: "GTGPerfumes.png",
+          image: "GTGPerfumes.webp",
           imageAlt: "GTG Perfumes subscription page with a product image gallery and subscription plan options",
           description: "Responsive e-commerce experience focused on polished UI, product presentation and conversion-oriented frontend design.",
           tags: ["HTML", "CSS", "JavaScript", "Responsive UI"],
@@ -2379,8 +2416,8 @@
 
       const earlierWork = [
         { title: "Weather App", stack: "JavaScript · API", image: "weather-app.png", imageAlt: "Weather App dashboard", href: "https://ap23hp.github.io/Weather-App/" },
-        { title: "Tenzies Game", stack: "React · JavaScript", image: "tenzies-game.png", imageAlt: "Tenzies dice game", href: "https://tenzies-game-apra.netlify.app/" },
-        { title: "AI Chef", stack: "React · AI API", image: "ai-chef.png", imageAlt: "AI Chef recipe app", href: "https://ai-chef-react-by-apra.netlify.app/" },
+        { title: "Tenzies Game", stack: "React · JavaScript", image: "tenzies-game.webp", imageAlt: "Tenzies dice game", href: "https://tenzies-game-apra.netlify.app/" },
+        { title: "AI Chef", stack: "React · AI API", image: "ai-chef.webp", imageAlt: "AI Chef recipe app", href: "https://ai-chef-react-by-apra.netlify.app/" },
       ];
 
       /* =====================================================
@@ -2404,7 +2441,14 @@
           <p>${esc(p.description)}</p>
           ${p.note ? `<p class="project-note">${esc(p.note)}</p>` : ""}
           <div class="project-stack">${p.tags.map((t) => `<span>${esc(t)}</span>`).join("")}</div>
-          <div class="project-actions">${p.links.map(linkHtml).join("")}</div>`;
+          <div class="project-actions">${p.links.map(linkHtml).join("")}</div>
+          ${
+            p.docs
+              ? `<p class="project-docs">Docs: ${p.docs
+                  .map((d) => `<a href="${esc(d.href)}" target="_blank" rel="noopener">${esc(d.text)}</a>`)
+                  .join(" · ")}</p>`
+              : ""
+          }`;
       }
 
       function renderProjects() {
