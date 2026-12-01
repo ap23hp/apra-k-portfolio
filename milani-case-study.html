@@ -4,6 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Milani Electrical & Solar — Case Study · Apra Khanna</title>
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta
       name="description"
       content="Case study: Multi-location WordPress platform for Milani Electrical & Solar. Geolocation, custom plugin, Web Vitals optimization. By Apra Khanna."
@@ -487,16 +493,34 @@
       }
 
       /* REVEAL */
-      .reveal {
+      .js .reveal {
         opacity: 0;
         transform: translateY(18px);
         transition:
           opacity 0.55s ease,
           transform 0.55s ease;
       }
-      .reveal.on {
+      .js .reveal.on {
         opacity: 1;
         transform: translateY(0);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          transition-delay: 0s !important;
+        }
+        .js .reveal {
+          opacity: 1;
+          transform: none;
+        }
       }
       .d1 {
         transition-delay: 0.08s;
@@ -566,10 +590,10 @@
   <body>
     <nav class="nav">
       <div class="nav-inner">
-        <a href="../index.html" class="nav-back">← Back to projects</a>
+        <a href="index.html#projects" class="nav-back">← Back to projects</a>
         <span class="nav-tag">Case Study</span>
         <a
-          href="https://milanielec1dev.wpenginepowered.com/calgary/"
+          href="https://www.milanielectric.com/"
           target="_blank"
           rel="noopener"
           class="nav-live"
@@ -613,7 +637,7 @@
         <div class="meta-cell">
           <div class="meta-label">Timeline</div>
           <div class="meta-val">Jan – May 2026</div>
-          <div class="meta-sub">4 months, live to production</div>
+          <div class="meta-sub">Live in production</div>
         </div>
       </div>
 
@@ -626,20 +650,14 @@
           Milani Electrical & Solar services 12+ Canadian cities. They needed a
           website that could serve location-specific content, show the right
           phone number, and automatically detect which city a visitor was in —
-          all without creating 100+ manual pages.
+          all without creating a page by hand for every city and service.
         </p>
         <p class="prose">
           Traditional approaches would mean duplicating content, managing
-          separate WooCommerce products per city, and manually updating 144
-          pages whenever a service changed. They needed architecture that scales
+          separate WooCommerce products per city, and manually updating
+          every page whenever a service changed. They needed architecture that scales
           automatically.
         </p>
-        <div class="pull-quote">
-          <p>
-            "We needed something that could handle 12 cities without us manually
-            creating pages for each one. And it had to be fast."
-          </p>
-        </div>
       </section>
 
       <section class="section reveal">
@@ -657,15 +675,15 @@
             <div class="prob-t">Multi-location URLs</div>
             <div class="prob-d">
               Each city needs clean URLs: /vancouver/, /calgary/ev-chargers/.
-              That's 80+ service pages without creating physical pages.
+              Every city and service combination needs a page, without creating them by hand.
             </div>
           </div>
           <div class="prob-card reveal d2">
             <div class="prob-n">02</div>
             <div class="prob-t">Smart geolocation</div>
             <div class="prob-d">
-              Detect visitor's city via GPS → Google API → IP → postal code
-              fallback. All in real time, without blocking page load.
+              Detect the visitor's city via GPS (geocoded with Google) → IP →
+              postal code fallback. All in real time, without blocking page load.
             </div>
           </div>
           <div class="prob-card reveal d1">
@@ -697,7 +715,7 @@
             <div class="prob-t">Core Web Vitals</div>
             <div class="prob-d">
               Multi-location sites often suffer from bloated third-party
-              plugins. Goal: <2s LCP, <50ms FID, <0.1 CLS.
+              plugins. Goal: &lt;2s LCP, &lt;0.1 CLS.
             </div>
           </div>
           <div class="prob-card reveal d1">
@@ -803,31 +821,24 @@
 
       <section class="section reveal">
         <div class="sec-label">Performance results</div>
-        <h2 class="sec-title">
-          57% LCP improvement.<br />75% FID improvement.
-        </h2>
+        <h2 class="sec-title">Fast in production.</h2>
         <p class="prose">
           Before optimization, the site struggled with bloated plugins and
-          unoptimized images. By building a lean custom plugin and applying Web
-          Vitals best practices, we achieved industry-leading performance across
-          all three Core Web Vitals metrics.
+          unoptimized images. A lean custom plugin and Web Vitals best
+          practices fixed that. Live site, PageSpeed desktop (May 2026):
         </p>
-        <div class="stats-bar">
+        <div class="stats-bar" style="grid-template-columns: repeat(3, 1fr)">
           <div class="stat-cell">
-            <div class="stat-n">4.2s→1.8s</div>
-            <div class="stat-l">LCP improvement (57%)</div>
+            <div class="stat-n">0.3 s</div>
+            <div class="stat-l">LCP</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-n">180→45ms</div>
-            <div class="stat-l">FID improvement (75%)</div>
+            <div class="stat-n">0.003</div>
+            <div class="stat-l">CLS</div>
           </div>
           <div class="stat-cell">
-            <div class="stat-n">0.15→0.04</div>
-            <div class="stat-l">CLS improvement (73%)</div>
-          </div>
-          <div class="stat-cell">
-            <div class="stat-n">6.8→2.1s</div>
-            <div class="stat-l">Page load time (69%)</div>
+            <div class="stat-n">100</div>
+            <div class="stat-l">SEO score</div>
           </div>
         </div>
       </section>
@@ -913,10 +924,10 @@
           <div class="learn-item reveal d1">
             <div class="learn-dot"></div>
             <div>
-              <div class="learn-title">80+ service pages, 1 template</div>
+              <div class="learn-title">Every city and service page, 1 template</div>
               <div class="learn-text">
-                12 cities × 7 services = 84 unique pages, all generated
-                dynamically from a single template. Add a city in under 30
+                All city and service pages are generated dynamically from a
+                single template. Add a city in under 30
                 seconds.
               </div>
             </div>
@@ -1015,28 +1026,28 @@
           <div class="screenshot-item reveal d1">
             <img
               src="milani-homepage.png"
-              alt="Milani Electric Victoria homepage"
+              alt="Milani Electric &amp; Solar homepage, full page on desktop"
               loading="lazy"
             />
           </div>
           <div class="screenshot-item reveal d2">
             <img
               src="milani-contact.png"
-              alt="Milani Electric services page"
+              alt="Milani Electric &amp; Solar contact page with a map of locations and a contact form"
               loading="lazy"
             />
           </div>
           <div class="screenshot-item reveal d1">
             <img
               src="MILANI-MOBILE.png"
-              alt="Milani Electric contact page"
+              alt="Milani Electric &amp; Solar solar panels page on a phone"
               loading="lazy"
             />
           </div>
           <div class="screenshot-item reveal d2">
             <img
               src="milani-services.png"
-              alt="Milani Electric mobile responsive"
+              alt="Milani Electric &amp; Solar service page on desktop"
               loading="lazy"
             />
           </div>
@@ -1044,12 +1055,12 @@
       </section>
 
       <div class="footer-cta reveal">
-        <p>Looking for WordPress architecture expertise?</p>
+        <p>Like what you see? Let's work together.</p>
         <div class="footer-btns">
           <a href="mailto:apra.khanna2304@gmail.com" class="btn-main"
             >Get in touch →</a
           >
-          <a href="../index.html#projects" class="btn-out">← All projects</a>
+          <a href="index.html#projects" class="btn-out">← All projects</a>
         </div>
       </div>
     </div>
