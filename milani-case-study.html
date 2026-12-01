@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Milani Electrical & Solar — Case Study · Apra Khanna</title>
+    <title>Milani Electric and Solar — Case Study · Apra Khanna</title>
     <script>
       document.documentElement.classList.add("js");
     </script>
@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png" />
     <meta
       name="description"
-      content="Case study: Multi-location WordPress platform for Milani Electrical & Solar. Geolocation, custom plugin, Web Vitals optimization. By Apra Khanna."
+      content="Case study: Multi-location WordPress platform for Milani Electric and Solar. Geolocation, custom plugin, Web Vitals optimization. By Apra Khanna."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -605,7 +605,7 @@
     <div class="page">
       <section class="hero reveal">
         <div class="hero-eye">01 · WordPress Architecture</div>
-        <h1 class="hero-title">Milani <span>Electrical.</span></h1>
+        <h1 class="hero-title">Milani <span>Electric and Solar.</span></h1>
         <p class="hero-sub">
           A multi-location electrical services platform serving 12+ Canadian
           cities with intelligent geolocation routing, custom WordPress plugins,
@@ -615,7 +615,7 @@
           <span class="pill">WordPress</span>
           <span class="pill">PHP</span>
           <span class="pill">Custom Plugins</span>
-          <span class="pill">Geolocation API</span>
+          <span class="pill">Geolocation</span>
           <span class="pill">Web Vitals</span>
           <span class="pill">Bricks Builder</span>
           <span class="pill">Google APIs</span>
@@ -626,7 +626,7 @@
       <div class="meta-row reveal">
         <div class="meta-cell">
           <div class="meta-label">Client</div>
-          <div class="meta-val">Milani Electric & Solar</div>
+          <div class="meta-val">Milani Electric and Solar</div>
           <div class="meta-sub">Sister company of Milani Plumbing, Canada</div>
         </div>
         <div class="meta-cell">
@@ -647,10 +647,10 @@
           One website.<br />Twelve cities. Infinite scale.
         </h2>
         <p class="prose">
-          Milani Electrical & Solar services 12+ Canadian cities. They needed a
+          Milani Electric and Solar services 12+ Canadian cities. They needed a
           website that could serve location-specific content, show the right
           phone number, and automatically detect which city a visitor was in —
-          all without creating a page by hand for every city and service.
+          all without creating 100+ city/service pages by hand.
         </p>
         <p class="prose">
           Traditional approaches would mean duplicating content, managing
@@ -675,15 +675,16 @@
             <div class="prob-t">Multi-location URLs</div>
             <div class="prob-d">
               Each city needs clean URLs: /vancouver/, /calgary/ev-chargers/.
-              Every city and service combination needs a page, without creating them by hand.
+              100+ city/service pages, without creating them by hand.
             </div>
           </div>
           <div class="prob-card reveal d2">
             <div class="prob-n">02</div>
             <div class="prob-t">Smart geolocation</div>
             <div class="prob-d">
-              Detect the visitor's city via GPS (geocoded with Google) → IP →
-              postal code fallback. All in real time, without blocking page load.
+              Show the visitor's regional content with 3-tier geolocation: IP →
+              postcode fallback → Haversine distance. All in real time, without
+              blocking page load.
             </div>
           </div>
           <div class="prob-card reveal d1">
@@ -765,9 +766,8 @@
             <div>
               <div class="sol-title">3-tier geolocation engine</div>
               <div class="sol-desc">
-                Tier 1: Browser GPS → Google Geocoding. Tier 2: IP detection
-                with transient caching (reduces API calls by 80%). Tier 3:
-                Manual postal code search with Haversine distance formula.
+                Tier 1: IP detection, cached in transients. Tier 2: postcode
+                fallback. Tier 3: Haversine distance calculation.
               </div>
             </div>
           </div>
@@ -854,7 +854,7 @@
               <div class="learn-text">
                 Native loading="lazy" on all images. WebP format for modern
                 browsers with JPEG fallback. Responsive srcsets for
-                mobile/tablet/desktop reduce payload by 40%.
+                mobile, tablet and desktop.
               </div>
             </div>
           </div>
@@ -875,8 +875,7 @@
               <div class="learn-title">Transient caching strategy</div>
               <div class="learn-text">
                 IP geolocation results cached by /8 subnet with 24-hour TTL.
-                Coordinates cached in transients. Reduces external API calls by
-                80% after first visit.
+                Coordinates cached in transients.
               </div>
             </div>
           </div>
@@ -886,8 +885,7 @@
               <div class="learn-title">Database optimization</div>
               <div class="learn-text">
                 Indexed city/service columns on custom form table. Prepared
-                statements prevent N+1 queries. Minimal database footprint — the
-                plugin adds only 4KB of overhead.
+                statements prevent N+1 queries.
               </div>
             </div>
           </div>
@@ -924,11 +922,10 @@
           <div class="learn-item reveal d1">
             <div class="learn-dot"></div>
             <div>
-              <div class="learn-title">Every city and service page, 1 template</div>
+              <div class="learn-title">100+ city/service pages, 1 template</div>
               <div class="learn-text">
-                All city and service pages are generated dynamically from a
-                single template. Add a city in under 30
-                seconds.
+                All city/service pages are generated dynamically from a single
+                template.
               </div>
             </div>
           </div>
@@ -1026,28 +1023,28 @@
           <div class="screenshot-item reveal d1">
             <img
               src="milani-homepage.png"
-              alt="Milani Electric &amp; Solar homepage, full page on desktop"
+              alt="Milani Electric and Solar homepage, full page on desktop"
               loading="lazy"
             />
           </div>
           <div class="screenshot-item reveal d2">
             <img
               src="milani-contact.png"
-              alt="Milani Electric &amp; Solar contact page with a map of locations and a contact form"
+              alt="Milani Electric and Solar contact page with a map of locations and a contact form"
               loading="lazy"
             />
           </div>
           <div class="screenshot-item reveal d1">
             <img
               src="MILANI-MOBILE.png"
-              alt="Milani Electric &amp; Solar solar panels page on a phone"
+              alt="Milani Electric and Solar solar panels page on a phone"
               loading="lazy"
             />
           </div>
           <div class="screenshot-item reveal d2">
             <img
               src="milani-services.png"
-              alt="Milani Electric &amp; Solar service page on desktop"
+              alt="Milani Electric and Solar service page on desktop"
               loading="lazy"
             />
           </div>

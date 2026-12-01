@@ -859,9 +859,9 @@
         padding: 22px;
       }
 
-      /* The screenshot fills the panel (cropped from the top-left, so the
-         event title and date stay visible), leaving a strip at the top for
-         the "Featured Project" badge. */
+      /* The screenshot fills the panel, cropped from the right so the
+         booking box (price, seats left, "Book tickets") stays visible,
+         leaving a strip at the top for the "Featured Project" badge. */
       .project-feature-image img {
         position: absolute;
         top: 62px;
@@ -869,7 +869,7 @@
         width: calc(100% - 44px);
         height: calc(100% - 84px);
         object-fit: cover;
-        object-position: left top;
+        object-position: right top;
         display: block;
         border-radius: 8px;
         transition: transform 0.5s ease;
@@ -1619,13 +1619,9 @@
       }
 
       /* RESPONSIVE */
-      @media (max-width: 700px) {
-        #hamburger {
-          display: flex !important;
-        }
-        .nav-links {
-          display: none;
-        }
+      /* Hero stacks (text above the orbit) up to 900px, so the 420px
+         orbit fits on tablets. Phones shrink the orbit further below. */
+      @media (max-width: 900px) {
         .hero {
           flex-direction: column;
           padding-top: 100px;
@@ -1639,6 +1635,19 @@
         }
         .hero-role-row {
           justify-content: center;
+        }
+        .hero-desc {
+          margin-left: auto;
+          margin-right: auto;
+        }
+      }
+
+      @media (max-width: 700px) {
+        #hamburger {
+          display: flex !important;
+        }
+        .nav-links {
+          display: none;
         }
         .tl-role {
           padding-left: 20px;
@@ -1994,8 +2003,8 @@
                 <ul class="tl-bullets">
                   <li>
                     Built a custom WordPress plugin (4,000+ lines of PHP) with
-                    URL rewrite rules that generate the city and service pages
-                    from one template, with no pages created by hand.
+                    URL rewrite rules that generate 100+ city/service pages from
+                    one template, with no pages created by hand.
                   </li>
                   <li>
                     Built a backend lead-capture system: a custom database
@@ -2003,9 +2012,8 @@
                     notifications.
                   </li>
                   <li>
-                    Built a 3-tier geolocation fallback (browser GPS with Google
-                    Geocoding → IP → postal code search) that sends visitors to
-                    their city's content.
+                    Designed 3-tier geolocation (IP → postcode fallback → Haversine
+                    distance) to show visitors regional content.
                   </li>
                   <li>
                     Live site, PageSpeed desktop (May 2026): LCP 0.3 s, CLS
@@ -2032,7 +2040,7 @@
                 <div class="tl-company">Compunnel Software Group, Inc.</div>
               </div>
               <div class="tl-right">
-                <div class="tl-role">Software Developer — Frontend</div>
+                <div class="tl-role">Software Developer</div>
                 <ul class="tl-bullets">
                   <li>
                     Built and enhanced reusable TypeScript/React components for
@@ -2191,7 +2199,7 @@
             I built and run myself, with Stripe payments, seat holds under a
             database lock, a job queue for emails, and tests at every level.
             Before that, I built a production WordPress platform for Milani
-            Electric in Canada, and React components and Node.js APIs for Red
+            Electric and Solar in Canada, and React components and Node.js APIs for Red
             Hat's eBook platform at Compunnel.
           </p>
 
@@ -2339,10 +2347,10 @@
           id: "milani",
           title: "Milani Core",
           category: "Full-Stack · Production",
-          label: "Commercial production work for Milani Electric & Solar, Canada",
+          label: "Commercial production work for Milani Electric and Solar, Canada",
           image: "MilaniElectric.webp",
-          imageAlt: "Full-page screenshot of the Milani Electric & Solar Vancouver homepage",
-          description: "A custom WordPress platform built for a real business: a plugin with rewrite rules that generates city and service pages from one template, geolocation routing to the visitor's city, backend lead capture with an admin dashboard, and conversion tracking.",
+          imageAlt: "Full-page screenshot of the Milani Electric and Solar Vancouver homepage",
+          description: "A custom WordPress platform built for a real business: a plugin with rewrite rules that generates 100+ city/service pages from one template, 3-tier geolocation (IP → postcode fallback → Haversine distance), backend lead capture with an admin dashboard, and conversion tracking.",
           tags: ["PHP", "WordPress", "JavaScript", "MySQL", "GTM"],
           links: [
             { text: "Live Site ↗", href: "https://www.milanielectric.com/", primary: true },
