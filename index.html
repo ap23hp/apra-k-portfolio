@@ -74,6 +74,12 @@
         scroll-behavior: smooth;
       }
 
+      /* Anchor links land below the fixed nav bar (about 65px tall), so
+         section labels like "Selected work" aren't hidden behind it. */
+      section[id] {
+        scroll-margin-top: 72px;
+      }
+
       body {
         background: var(--bg);
         color: var(--dark);
@@ -2017,19 +2023,14 @@
                     distance) to show visitors regional content.
                   </li>
                   <li>
-                    Live site, PageSpeed desktop (May 2026): LCP 0.3 s, CLS
-                    0.003, SEO 100.
-                  </li>
-                  <li>
                     Set up Google Tag Manager and the Conversions API for lead
                     attribution across 12 cities, plus JSON-LD structured data.
-                    Deployed to production at
-                    <a
-                      href="https://www.milanielectric.com/"
-                      target="_blank"
-                      rel="noopener"
-                      >milanielectric.com</a
-                    >.
+                  </li>
+                  <li>
+                    <a href="https://milanielec1dev.wpenginepowered.com/vancouver/" target="_blank" rel="noopener"
+                      >View my build ↗</a
+                    >
+                    Staging version of the WordPress platform I built (Jan–May 2026).
                   </li>
                 </ul>
               </div>
@@ -2354,9 +2355,10 @@
           image: "MilaniElectric.webp",
           imageAlt: "Full-page screenshot of the Milani Electric and Solar Vancouver homepage",
           description: "A custom WordPress platform built for a real business: a plugin with rewrite rules that generates 100+ city/service pages from one template, 3-tier geolocation (IP → postcode fallback → Haversine distance), backend lead capture with an admin dashboard, and conversion tracking.",
+          note: "Staging version of the WordPress platform I built (Jan–May 2026).",
           tags: ["PHP", "WordPress", "JavaScript", "MySQL", "GTM"],
           links: [
-            { text: "Live Site ↗", href: "https://www.milanielectric.com/", primary: true },
+            { text: "View my build ↗", href: "https://milanielec1dev.wpenginepowered.com/vancouver/", primary: true },
             { text: "Case Study →", href: "milani-case-study.html", internal: true },
           ],
         },
